@@ -52,7 +52,7 @@ export default function Landing() {
               <Link className="btn" to="/dashboard">
                 Explore dashboard <ArrowRight size={19} />
               </Link>
-              <a href="#how">How it works ↓</a>
+              <Link to="/resume">Analyze my résumé →</Link>
             </div>
           </div>
           <div className="stage">

@@ -111,7 +111,7 @@ export default function Dashboard() {
             <BriefcaseBusiness />
             Applications
           </a>
-          <a href="#resume">
+          <a href="/resume">
             <FileText />
             Résumé
           </a>
@@ -163,8 +163,9 @@ export default function Dashboard() {
           <div>
             <Match />
             <article id="resume">
-              <h3>Résumé overview</h3>
+              <h3>Demo résumé</h3>
               <p>maya_frontend.pdf</p>
+              <a href="/resume">Analyze your PDF →</a>
               <p>{skills.join(" · ")}</p>
             </article>
             <article id="plan">

@@ -3,12 +3,14 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./style.css";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Resume from "./pages/Resume";
 import Landing from "./pages/Landing";
 import { lazy, Suspense } from "react";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Routes>
+      <Route path="/resume" element={<Resume />} />
       <Route
         path="/dashboard"
         element={

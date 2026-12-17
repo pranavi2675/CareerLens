@@ -4,9 +4,17 @@ See your potential. Build your future.
 
 Graduates often have experience from coursework but struggle to map it to job requirements. CareerLens aims to make that comparison explicit and turn gaps into practical next steps.
 
-## Phase 1
+## Phase 2
 
-Explore the landing page at / and the interactive demo at /dashboard. Try changing the chart period, expanding the application list and checking off interview preparation. The fictional June snapshot assumes every interview is upcoming. Scores are examples and convey no hiring probability. Refreshing resets the checklist. No account, upload, matching, database or external service is active.
+Open /resume and choose a text-based PDF. Analyze sends the PDF bytes as application/pdf to POST /api/resumes/analyze. The browser keeps the original filename local. The server reads the request in memory, closes the document after extraction and sets Cache-Control to no-store. The response includes the full extracted text, so use this local app on a trusted computer. Skill edits live in React state until you clear them or leave the screen.
+
+The endpoint returns 413 above 5 MiB, 10 pages or 100,000 extracted characters, 415 for incorrect type or signature and 422 for unreadable, password-protected or textless documents. Scanned pages need OCR elsewhere. Complex layouts may change reading order. These limits are intended for local use. Public deployment would require additional resource isolation and request controls.
+
+Follow frontend/src/pages/Resume.tsx → frontend/src/analyze.ts → backend/app/main.py → backend/app/resume.py → backend/app/skills.py. PyMuPDF reads each page in sorted order. Regular expressions match known aliases and return one label per skill. For example, React.js maps to React while JS alone maps to JavaScript. A mention does not establish proficiency. Abbreviations may create false positives, unknown skills may be missed, and education and project snippets are keyword hints. The tests in backend/tests/test_resume.py generate PDFs in memory. frontend/src/pages/Resume.test.tsx tests the review flow with mocked responses.
+
+## Phase 1 demo
+
+Explore the landing page at / and the interactive demo at /dashboard. Try changing the chart period, expanding the application list and checking off interview preparation. The fictional June snapshot assumes every interview is upcoming. Scores are examples and convey no hiring probability. Refreshing resets the checklist. The dashboard remains a separate demo and never uses your uploaded résumé.
 
 ## Data flow
 
@@ -49,4 +57,5 @@ Visit http://127.0.0.1:5173. For repeat starts use only the last command in each
 - frontend/src/style.css defines typography, layout and responsive rules alongside Tailwind utilities.
 - backend/app/main.py defines the API contract. backend/tests checks its status and JSON.
 
-Next up is PDF validation, in-memory extraction and skill review. Matching, recommendations, persistence and deployment follow in separate phases.
+Job description processing and matching are planned for Phase 3.
+

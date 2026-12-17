@@ -401,3 +401,19 @@ label:has(:checked) {
     font-size: 16px;
   }
 }
+.reader article {
+  overflow-wrap: anywhere;
+}
+.reader [role="alert"] {
+  color: #a12a38;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.reader header a:last-child {
+  text-align: right;
+  font-size: 13px;
+}
+.reader button.pill:hover {
+  background: #ffe5e7;
+  color: #942437;
+}
