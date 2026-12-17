@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LearningPlan, { type Recommendation } from "./LearningPlan";
 import { useState } from "react";
 import { BriefcaseBusiness, ArrowRight } from "lucide-react";
@@ -218,7 +219,22 @@ export default function JobMatch({ text, skills }: Props) {
               {job.title} · {job.company}
             </h3>
             {isComparison(data) ? (
-              <Scores data={data} />
+              <>
+                <Scores data={data} />
+                <Link
+                  className="btn mt-4 w-fit"
+                  to="/applications"
+                  state={{
+                    draft: {
+                      company: job.company,
+                      role: job.title,
+                      score: data.score,
+                    },
+                  }}
+                >
+                  Track this application →
+                </Link>
+              </>
             ) : (
               <Group title="Core skills" items={data.required} />
             )}

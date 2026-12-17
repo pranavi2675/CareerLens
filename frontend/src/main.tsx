@@ -10,6 +10,14 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Routes>
+      <Route
+        path="/applications"
+        element={
+          <Suspense fallback={<p role="status">Loading applications…</p>}>
+            <Dashboard tracker />
+          </Suspense>
+        }
+      />
       <Route path="/resume" element={<Resume />} />
       <Route
         path="/dashboard"

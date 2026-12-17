@@ -254,7 +254,7 @@ nav svg {
   color: inherit;
 }
 nav a:hover,
-nav a:first-child {
+nav a.active {
   background: #f2efff;
   color: #5144b8;
 }
@@ -532,4 +532,159 @@ label:has(:checked) {
 .plan label:has(:checked) span {
   color: #216950;
   text-decoration: line-through;
+}
+
+.dash {
+  grid-template-columns: 238px minmax(0, 1fr);
+}
+.dash a:not(.brand):not(.btn):not(nav a) {
+  color: #5144b8;
+}
+.dash article {
+  overflow-wrap: anywhere;
+}
+.tracker h2 {
+  margin: 0;
+}
+.tools,
+.track-card,
+.tools button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tools {
+  padding: 14px;
+}
+.tools button {
+  font-size: 13px;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+}
+.tools button[aria-pressed="true"] {
+  background: #eeeaff;
+  color: #5144b8;
+}
+.tracker input,
+.tracker select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #dbd8ec;
+  color: #383454;
+  background: white;
+  font-size: 14px;
+  min-width: 0;
+}
+.tools input {
+  flex: 1 1 200px;
+}
+.track-card {
+  margin: 12px 0;
+  padding: 20px;
+  justify-content: space-between;
+}
+.track-card button:hover {
+  transform: scale(1.1);
+}
+.track-card .stage-select {
+  background: #f6f5ff;
+  color: #5144b8;
+  font-size: 13px;
+}
+.track-card .Selected {
+  background: #e5f7f0;
+  color: #16654c;
+}
+.track-card .Rejected {
+  background: #fff0ef;
+  color: #963044;
+}
+.track-card .Interview {
+  background: #fff4df;
+  color: #804600;
+}
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(215px, 1fr);
+  overflow-x: auto;
+  gap: 12px;
+  padding: 12px 0 18px;
+  scroll-snap-type: x proximity;
+}
+.lane {
+  background: #eeecfb;
+  padding: 12px;
+  border-radius: 18px;
+  min-height: 240px;
+  scroll-snap-align: start;
+}
+.lane .track-card {
+  padding: 15px;
+  cursor: grab;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lane .track-card h3 {
+  font-size: 16px;
+}
+.lane .track-card small {
+  width: 100%;
+}
+.lane .stage-select {
+  padding: 8px 3px;
+  max-width: 108px;
+}
+.drop {
+  border: 1px dashed #c9c4e6;
+  padding: 20px 8px;
+  text-align: center;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+.tracker dialog {
+  width: min(94vw, 520px);
+  margin: auto;
+  background: white;
+  border-radius: 22px;
+  color: #252342;
+  padding: 26px;
+  max-height: 90dvh;
+}
+.tracker dialog::backdrop {
+  background: #211c4966;
+  backdrop-filter: blur(3px);
+}
+.tracker dialog input,
+.tracker dialog select {
+  width: 100%;
+  margin-top: 6px;
+}
+.tracker dialog label {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+}
+.tracker [role="alert"] {
+  color: #9a2940;
+}
+@media (max-width: 580px) {
+  .tools input {
+    flex-basis: 100%;
+  }
+  .track-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .board {
+    grid-auto-columns: 85%;
+  }
+  .tracker dialog {
+    padding: 18px;
+  }
+  .stats article {
+    min-width: 0;
+  }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import {
   Area,
   AreaChart,
@@ -14,20 +15,20 @@ import {
   Target,
   LayoutDashboard,
   FileText,
-  ListChecks,
 } from "lucide-react";
-import { Brand, Match } from "../components/Shared";
-import { jobs, skills } from "../demo";
+import { Brand } from "../components/Shared";
+import Tracker from "../components/Tracker";
+import { request, formatDate, statuses, type Summary } from "../applications";
 
-function Activity() {
+function Activity({ activity }: { activity: Summary["activity"] }) {
   const [days, setDays] = useState(7);
-  const series = Array.from({ length: days }, (_, i) => {
-    const day = 15 - days + i;
-    return {
-      date: "Jun " + day,
-      Applications: jobs.filter((j) => j[2] === day).length,
-    };
-  });
+  const series = Object.entries(activity)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .slice(-days)
+    .map(([day, count]) => ({
+      date: formatDate(day).slice(0, 6),
+      Applications: count,
+    }));
   return (
     <article>
       <div className="row justify-between mb-6">
@@ -76,113 +77,160 @@ function Activity() {
     </article>
   );
 }
-export default function Dashboard() {
-  const [all, setAll] = useState(false);
-  const [api, setApi] = useState("Checking API…");
+function Overview() {
+  const [info, setInfo] = useState<Summary>();
+  const [failed, setFailed] = useState(false);
+  const [revision, refresh] = useState(0);
   useEffect(() => {
-    fetch("/api/health")
-      .then((r) => r.json())
-      .then((d) => setApi(d.status === "ok" ? "API online" : "API unavailable"))
-      .catch(() => setApi("API offline"));
-  }, []);
+    let live = true;
+    setFailed(false);
+    request<Summary>("dashboard")
+      .then((data) => {
+        if (live) setInfo(data);
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [revision]);
+  if (failed)
+    return (
+      <p role="alert">
+        Dashboard unavailable.{" "}
+        <button onClick={() => refresh((n) => n + 1)}>Retry</button>
+      </p>
+    );
+  if (!info) return <p role="status">Loading dashboard…</p>;
   const stats = [
-    [BriefcaseBusiness, "Applications", jobs.length],
-    [
-      CalendarDays,
-      "Upcoming interviews",
-      jobs.filter((j) => j[3] === "Interview").length,
-    ],
+    [BriefcaseBusiness, "Applications", info.total, "All stages"],
+    [CalendarDays, "Upcoming interviews", info.upcoming, "Today or later"],
     [
       Target,
       "Average match",
-      Math.round(jobs.reduce((n, j) => n + j[4], 0) / jobs.length) + "%",
+      info.average === null ? "—" : info.average + "%",
+      info.scored + " scored",
     ],
   ] as const;
+  return (
+    <>
+      <div className="label">CAREER OVERVIEW</div>
+      <div className="row flex-wrap justify-between gap-4 mb-6 mt-3">
+        <h2 style={{ margin: 0 }}>Your job search</h2>
+        <Link className="btn" to="/applications">
+          Manage applications →
+        </Link>
+      </div>
+      <div className="stats">
+        {stats.map(([Icon, title, value, caption]) => (
+          <article key={title}>
+            <Icon />
+            <p>{title}</p>
+            <h2>{value}</h2>
+            <p>{caption}</p>
+          </article>
+        ))}
+      </div>
+      <div className="columns">
+        <div>
+          <Activity activity={info.activity} />
+          <article>
+            <div className="row justify-between gap-2">
+              <h3>Recent applications</h3>
+              <Link to="/applications">View all</Link>
+            </div>
+            {info.recent.length ? (
+              info.recent.map((a) => (
+                <div className="job" key={a.id}>
+                  <i>{a.company[0]}</i>
+                  <div className="grow min-w-0">
+                    <strong>{a.role}</strong>
+                    <p>
+                      {a.company} · {formatDate(a.applied)}
+                    </p>
+                  </div>
+                  <small>{a.status}</small>
+                </div>
+              ))
+            ) : (
+              <p>Add your first application to see your recent activity.</p>
+            )}
+          </article>
+        </div>
+        <div>
+          <article>
+            <h3>Application stages</h3>
+            {statuses.map((s) => (
+              <section className="mt-4" key={s}>
+                <div className="row justify-between">
+                  <span>{s}</span>
+                  <strong>{info.statuses[s]}</strong>
+                </div>
+                <progress
+                  aria-label={s}
+                  className="w-full h-2 accent-indigo-600"
+                  max={info.total || 1}
+                  value={info.statuses[s]}
+                />
+              </section>
+            ))}
+          </article>
+          <article>
+            <h3>Interview schedule</h3>
+            {info.interviews.length ? (
+              info.interviews.map((a) => (
+                <div className="job" key={a.id}>
+                  <CalendarDays />
+                  <div>
+                    <strong>
+                      {a.company} · {a.role}
+                    </strong>
+                    <p>{formatDate(a.interview!)}</p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p>
+                No upcoming dates. Set an interview date when you edit an
+                application.
+              </p>
+            )}
+          </article>
+          <article>
+            <h3>Compare a new role</h3>
+            <p>
+              Review skills, build a learning plan and save your match score
+              with an application.
+            </p>
+            <Link to="/resume">Open résumé analyzer →</Link>
+          </article>
+        </div>
+      </div>
+    </>
+  );
+}
+export default function Dashboard({ tracker = false }: { tracker?: boolean }) {
   return (
     <div className="dash">
       <aside>
         <Brand />
         <nav>
-          <a href="#overview">
+          <NavLink to="/dashboard">
             <LayoutDashboard />
             Overview
-          </a>
-          <a href="#jobs">
+          </NavLink>
+          <NavLink to="/applications">
             <BriefcaseBusiness />
             Applications
-          </a>
-          <a href="/resume">
+          </NavLink>
+          <NavLink to="/resume">
             <FileText />
-            Résumé
-          </a>
-          <a href="#plan">
-            <ListChecks />
-            Next steps
-          </a>
+            Résumé analyzer
+          </NavLink>
         </nav>
-        <p>{api}</p>
       </aside>
-      <main id="overview">
-        <small>Demo data · June 14</small>
-        <h2>Welcome back, Maya!</h2>
-        <div className="stats">
-          {stats.map(([Icon, name, value]) => (
-            <article key={name}>
-              <Icon />
-              <p>{name}</p>
-              <h2>{value}</h2>
-            </article>
-          ))}
-        </div>
-        <div className="columns">
-          <div>
-            <Activity />
-            <article id="jobs">
-              <div className="row justify-between">
-                <h3>Recent applications</h3>
-                <button onClick={() => setAll(!all)}>
-                  {all ? "Show fewer" : "View all"}
-                </button>
-              </div>
-              {jobs
-                .slice(0, all ? jobs.length : 3)
-                .map(([company, role, date, status]) => (
-                  <div className="job" key={company}>
-                    <i>{company[0]}</i>
-                    <div className="grow">
-                      <strong>{role}</strong>
-                      <p>
-                        {company} · Jun {date}
-                      </p>
-                    </div>
-                    <small>{status}</small>
-                  </div>
-                ))}
-            </article>
-          </div>
-          <div>
-            <Match />
-            <article id="resume">
-              <h3>Demo résumé</h3>
-              <p>maya_frontend.pdf</p>
-              <a href="/resume">Analyze your PDF →</a>
-              <p>{skills.join(" · ")}</p>
-            </article>
-            <article id="plan">
-              <h3>Prepare for Forma</h3>
-              <p>Interview · June 16</p>
-              {[
-                "Type a React form with TypeScript",
-                "Test form errors with Testing Library",
-              ].map((t) => (
-                <label key={t}>
-                  <input type="checkbox" /> {t}
-                </label>
-              ))}
-            </article>
-          </div>
-        </div>
-      </main>
+      <main>{tracker ? <Tracker /> : <Overview />}</main>
     </div>
   );
 }

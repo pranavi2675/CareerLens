@@ -32,7 +32,7 @@ export default function Landing() {
           How it works
         </a>
         <Link className="btn" to="/dashboard">
-          Open demo <ArrowRight size={17} />
+          Dashboard <ArrowRight size={17} />
         </Link>
       </header>
       <main>
@@ -77,7 +77,7 @@ export default function Landing() {
       </main>
       <footer>
         <Brand />
-        <Link to="/dashboard">Try the demo →</Link>
+        <Link to="/applications">Track applications →</Link>
       </footer>
     </div>
   );

@@ -40,7 +40,7 @@ export default function Resume() {
     <div className="reader">
       <header>
         <Brand />
-        <Link to="/dashboard">Demo dashboard →</Link>
+        <Link to="/dashboard">Dashboard →</Link>
       </header>
       <main className="mx-auto max-w-3xl px-5 py-10">
         <div className="label">RÉSUMÉ ANALYZER</div>

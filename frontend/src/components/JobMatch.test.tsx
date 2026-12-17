@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import JobMatch from "./JobMatch";
@@ -44,6 +45,7 @@ it("sends reviewed skills and invalidates stale matches", async () => {
   vi.stubGlobal("fetch", send);
   const view = render(
     <JobMatch text="Python SQL Docker" skills={["Python", "MySQL"]} />,
+    { wrapper: MemoryRouter },
   );
   fill();
   fireEvent.click(screen.getByText("Calculate match"));
