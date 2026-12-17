@@ -4,9 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel
 
+from .matching import Comparison, Job, Requirements, Result, compare, extract
 from .resume import Analysis, analyze_pdf
 
-app = FastAPI(title="CareerLens", version="0.2.0")
+app = FastAPI(title="CareerLens", version="0.3.0")
 LIMIT = 5 * 1024 * 1024
 # Keep PyMuPDF calls serial and off the asynchronous HTTP event loop.
 parser = ThreadPoolExecutor(max_workers=1)
@@ -36,3 +37,15 @@ async def analyze(request: Request, response: Response) -> Analysis:
         data.extend(chunk)
     response.headers["Cache-Control"] = "no-store"
     return await asyncio.get_running_loop().run_in_executor(parser, analyze_pdf, bytes(data))
+
+
+@app.post("/api/jobs/analyze")
+def requirements(job: Job, response: Response) -> Requirements:
+    response.headers["Cache-Control"] = "no-store"
+    return extract(job.description)
+
+
+@app.post("/api/matches")
+def match(data: Comparison, response: Response) -> Result:
+    response.headers["Cache-Control"] = "no-store"
+    return compare(data)

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FileUp, ShieldCheck, X } from "lucide-react";
+import JobMatch from "../components/JobMatch";
 import { Brand } from "../components/Shared";
 import { analyze, type Analysis } from "../analyze";
 
@@ -11,7 +12,9 @@ export default function Resume() {
   const [result, setResult] = useState<Analysis>();
   const [skills, edit] = useState<string[]>([]);
   const [draft, type] = useState("");
+  const [resetId, reset] = useState(0);
   function clear() {
+    reset((n) => n + 1);
     choose(undefined);
     setResult(undefined);
     edit([]);
@@ -41,7 +44,9 @@ export default function Resume() {
       </header>
       <main className="mx-auto max-w-3xl px-5 py-10">
         <div className="label">RÉSUMÉ ANALYZER</div>
-        <h2>{result ? "Review your skills" : "What does your résumé say?"}</h2>
+        <h2>
+          {result ? "Review your skills" : "Compare your résumé with a job"}
+        </h2>
         {!result ? (
           <article aria-busy={busy}>
             <div className="rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 text-center p-7">
@@ -159,6 +164,7 @@ export default function Resume() {
           </>
         )}
         {!result && error && <p role="alert">{error}</p>}
+        <JobMatch text={result?.text} skills={skills} key={resetId} />
       </main>
     </div>
   );

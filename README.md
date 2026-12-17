@@ -59,3 +59,13 @@ Visit http://127.0.0.1:5173. For repeat starts use only the last command in each
 
 Job description processing and matching are planned for Phase 3.
 
+
+## Phase 3 — job comparison
+
+Open /resume. Paste a posting to preview it, or upload a PDF and review your skills first. Edits invalidate the previous comparison. The demo dashboard stays separate.
+
+- POST /api/jobs/analyze accepts title, company and description. The response separates core and optional skills and includes experience and qualification excerpts.
+- POST /api/matches also takes resume_text and a reviewed skills array. See /docs for JSON schemas. Neither route saves the comparison.
+- backend/app/matching.py computes 80% reviewed coverage plus 20% cosine similarity between TF-IDF vectors fitted on the two original documents. These weights are design choices. Each core skill counts once. SQL earns half credit for PostgreSQL, SQLite or MySQL if SQL is absent. Optional mentions affect only the full-text component. Without recognized core skills the overall score is null.
+- frontend/src/components/JobMatch.tsx displays the breakdown. Skills are dictionary-based. Ambiguous keywords, optional clauses, abbreviations and unsupported skills can lead to errors. Experience and education are informational. The score cannot establish eligibility or predict an offer.
+- From backend run .venv\Scripts\python evaluate.py for ten hand-labeled synthetic pairs. Exact core match micro precision, recall and F1 each measured 0.917 (11 true positives, one false positive and one missed skill). Ten repeat runs agreed. The dictionary missed Spark and treated the verb excel as a tool. This small diagnostic set does not validate the overall score or real-world performance.

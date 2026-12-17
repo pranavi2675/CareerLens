@@ -417,3 +417,34 @@ label:has(:checked) {
   background: #ffe5e7;
   color: #942437;
 }
+.matcher input,
+.matcher textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #cfcae5;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 400;
+  background: #fdfcff;
+}
+.matcher label {
+  font-weight: 600;
+  color: #252342;
+  cursor: default;
+}
+.matcher .missing .pill {
+  background: #fff0ee;
+  color: #9b3442;
+}
+.matcher .partial .pill {
+  background: #fff4df;
+  color: #894e00;
+}
+.matcher .optional .pill {
+  background: #f2efff;
+  color: #5144b8;
+}
+.matcher .ring b {
+  font-size: 21px;
+}
