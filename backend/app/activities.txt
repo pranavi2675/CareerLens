@@ -1,0 +1,67 @@
+Python|Learn dictionaries, file handling and exceptions.|Count roles in a CSV and report malformed rows.|Build a command-line application tracker with CSV import and tests.
+Java|Study collections, interfaces and exceptions.|Group applications by company using a Map.|Build an interview scheduler that rejects overlapping bookings.
+JavaScript|Study promises and DOM events.|Fetch a local JSON file and show loading and error states.|Create a searchable job board with saved filters.
+TypeScript|Learn union types and narrowing.|Model application statuses and reject an invalid transition.|Build a typed Kanban board with exhaustive status handling.
+C++|Study vectors, references and ownership.|Sort a vector of deadlines and remove duplicates.|Build a task scheduler with a priority queue and tests.
+C#|Study records, collections and LINQ.|Group interview dates by week using LINQ.|Build a console planner with JSON export.
+.NET|Learn dependency injection and routing.|Inject a mock repository into a minimal API.|Build a vacancy API with validation and integration tests.
+React|Study component state and controlled inputs.|Filter a list of roles as a user types.|Build a tracker with editable cards and an empty state.
+Node.js|Learn asynchronous file I/O and streams.|Read a CSV line by line and count valid entries.|Build a streaming import tool with a rejected-row report.
+Next.js|Compare server and client components.|Render a role page using a dynamic route.|Build a vacancy directory with server-rendered detail pages and saved searches.
+Vue|Study reactive refs and computed values.|Filter vacancies with a computed property.|Build a job shortlist with reusable cards and live totals.
+Angular|Learn services and reactive forms.|Validate a role form and display field errors.|Build a routed recruitment dashboard with a shared data service.
+HTML|Learn landmarks, headings and form labels.|Create a keyboard-friendly application form.|Publish a semantic portfolio with projects and a contact form.
+CSS|Compare Flexbox and Grid layouts.|Make three cards collapse to one column on mobile.|Build a responsive résumé page with print styles.
+Tailwind CSS|Learn breakpoint and state utilities.|Style a form with focus and error states.|Create a responsive dashboard with reusable card styles.
+Express|Study routes, middleware and error handlers.|Validate a POST body and return a helpful 400 response.|Build a paginated applications API with request tests.
+FastAPI|Learn Pydantic models and dependency injection.|Write a typed route and test valid and invalid requests.|Build a job search API with filters and documented responses.
+Flask|Study blueprints and request handling.|Add a search route and test an empty query.|Build a portfolio site with separate project and contact blueprints.
+Django|Learn models, migrations and querysets.|Create related company and vacancy models.|Build a job board with admin editing and filtered listings.
+Spring Boot|Study controllers, services and repositories.|Test a controller with a mocked service.|Build a vacancy service with pagination and integration tests.
+REST APIs|Study HTTP methods and status codes.|Design create, update and delete requests for one role.|Build an application API with examples for success and failure.
+GraphQL|Learn types, resolvers and variables.|Query a company and its open roles in one request.|Build a searchable vacancy schema with pagination.
+SQL|Study joins, grouping and NULL handling.|Join companies to applications and include companies with zero applications.|Build a hiring funnel report and verify totals against sample rows.
+SQLite|Learn constraints and transactions.|Insert two related records and roll back an invalid update.|Build an offline application tracker with a backup command.
+MySQL|Study indexes and query plans.|Compare EXPLAIN output before and after indexing a date.|Build a vacancy database with monthly trend queries.
+PostgreSQL|Learn window functions and indexes.|Rank applications by date within each company.|Build a reporting database with views and a query plan comparison.
+MongoDB|Compare embedded and referenced documents.|Group applications by status in an aggregation pipeline.|Build a document-based tracker with a status history.
+Redis|Learn keys, expiry and cache invalidation.|Cache search results and verify they expire.|Add caching to a local job API and measure repeat latency.
+Oracle|Study Oracle SQL and PL/SQL procedures.|Write a procedure to summarize monthly applications.|Build a reporting schema with a validated import procedure.
+Git|Learn branching and merging.|Resolve a conflict between two practice branches.|Maintain a sample app with feature branches and a tagged release.
+GitHub|Study issues, pull requests and reviews.|Link a practice pull request to an issue in a sandbox repository.|Organize a portfolio repository with issue templates and release notes.
+Docker|Learn images, layers and port mappings.|Write a Dockerfile and verify the local health route.|Package a web app and database with Compose and document a clean startup.
+Kubernetes|Study deployments, services and probes.|Scale a local deployment and verify the replica count.|Deploy a demo API on a local cluster and test a rolling update.
+Linux|Learn processes, permissions and pipes.|Summarize a sample log using shell pipelines.|Build a local service monitor that reports uptime and disk usage.
+AWS|Compare S3, Lambda and event triggers.|Sketch a file upload event and test a handler with a local fixture.|Build a locally emulated ingestion pipeline with retry tests.
+Azure|Learn Functions and Blob Storage triggers.|Parse a sample blob event in a local function.|Build a local file processor using a storage emulator.
+Google Cloud|Compare Cloud Run and Pub/Sub.|Decode a mock Pub/Sub message locally.|Build a containerized event receiver with duplicate handling.
+CI/CD|Study build, test and release stages.|Make a test failure block a practice build.|Create a pipeline that tests and packages a demo app on each change.
+Jenkins|Learn declarative pipelines and stages.|Write a Jenkinsfile with a build and test stage.|Create a local pipeline that archives test reports and artifacts.
+Terraform|Learn providers, resources and state.|Inspect a plan using the local file provider.|Create a reusable module generating environment configuration files.
+Pytest|Study fixtures and parametrization.|Test an input validator with five edge cases.|Build a regression suite for a sample API with reusable fixtures.
+Jest|Learn assertions and mocks.|Mock a rejected request and test the error state.|Build a tested form library covering validation and submission.
+Selenium|Study locators and explicit waits.|Submit a local form and wait for confirmation.|Build a browser regression suite for an application tracker.
+Playwright|Learn role locators and web-first assertions.|Test a form submission using keyboard navigation.|Build a browser suite covering mobile and desktop job searches.
+Figma|Study auto layout and component variants.|Create button states and a resizing job card.|Prototype a complete mobile application flow with reusable components.
+Power BI|Study model relationships and DAX measures.|Calculate an interview rate from sample rows.|Build an interactive hiring funnel with date and role filters.
+Tableau|Learn dimensions, measures and calculated fields.|Chart monthly applications by role.|Build a dashboard with linked filters and a trend view.
+Excel|Learn lookup formulas and pivot tables.|Join company names with XLOOKUP and count outcomes.|Build an application workbook with validation and a monthly chart.
+NumPy|Study shapes, broadcasting and vectorization.|Normalize a matrix and handle constant columns.|Build a vectorized similarity calculator and compare it with a loop.
+Pandas|Learn joins, missing values and grouping.|Clean duplicate postings and count roles by city.|Create a reproducible notebook reporting skill demand from a CSV.
+Scikit-learn|Learn pipelines and train/test splits.|Fit a text classifier and inspect its confusion matrix.|Compare two job category classifiers on held-out postings.
+PyTorch|Study tensors, gradients and optimizers.|Train a linear model on synthetic data and plot loss.|Build a small image classifier with a validation report.
+TensorFlow|Learn datasets and Keras layers.|Train a dense network and inspect validation loss.|Build a digit classifier and show five misclassified examples.
+OpenCV|Study color spaces, thresholds and contours.|Detect rectangles in a synthetic image.|Build a document cropper and test it on rotated pages.
+Machine Learning|Study baselines, leakage and evaluation metrics.|Compare a classifier against a majority baseline.|Build a job category predictor and report per-class precision and recall.
+Deep Learning|Learn activation functions and regularization.|Compare training curves with and without dropout.|Build a small image model and document overfitting experiments.
+NLP|Learn tokenization and TF-IDF.|Rank three job descriptions by cosine similarity.|Build a posting search tool and evaluate results against hand-labeled queries.
+Generative AI|Study grounding and factual evaluation.|Compare generated summaries against five source passages.|Build a local summary evaluator that flags unsupported claims.
+LangChain|Learn document splitting and retrieval.|Retrieve relevant chunks from three local documents.|Build a portfolio FAQ assistant that shows source passages.
+Kotlin|Study null safety and data classes.|Filter a list of jobs with missing deadlines.|Build a deadline planner with reminders and tests.
+Swift|Learn optionals and SwiftUI state.|Decode vacancies with optional salary fields.|Build a searchable SwiftUI shortlist with local persistence.
+Flutter|Study widget composition and state.|Create a filterable list with an empty state.|Build a mobile application tracker with editable status cards.
+Rust|Learn ownership, borrowing and Result.|Parse CSV records and return typed errors.|Build a command-line reporting tool with integration tests.
+PHP|Learn request validation and prepared statements.|Validate a sample submission and save it to SQLite.|Build a vacancy directory with server-side pagination.
+Ruby|Study enumerables and blocks.|Group applications by month using group_by.|Build a command-line job tracker with a tested CSV exporter.
+Scala|Learn case classes and collection transformations.|Aggregate role counts using immutable collections.|Build a batch reporting tool with tests for malformed rows.
+Bash|Learn quoting, loops and exit codes.|Count lines in files whose names contain spaces.|Build a project health script that reports failed checks.

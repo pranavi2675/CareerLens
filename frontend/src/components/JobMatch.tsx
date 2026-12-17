@@ -1,3 +1,4 @@
+import LearningPlan, { type Recommendation } from "./LearningPlan";
 import { useState } from "react";
 import { BriefcaseBusiness, ArrowRight } from "lucide-react";
 
@@ -8,6 +9,7 @@ type Requirements = {
   qualifications: string[];
 };
 type Comparison = Requirements & {
+  plan: Recommendation[];
   score: number | null;
   coverage: number | null;
   similarity: number;
@@ -229,6 +231,12 @@ export default function JobMatch({ text, skills }: Props) {
               Recognized skills count as core unless the wording marks them as
               optional. Check the posting for exceptions.
             </p>
+            {isComparison(data) && data.plan && (
+              <LearningPlan
+                plan={data.plan}
+                recognized={!!(data.required.length + data.optional.length)}
+              />
+            )}
             <h3 className="mt-6">Experience & qualifications</h3>
             {data.experience.length + data.qualifications.length ? (
               [...new Set([...data.experience, ...data.qualifications])].map(

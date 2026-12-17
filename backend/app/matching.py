@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from .learning import Recommendation, recommend
 from .skills import GROUPS, skills_in
 
 Skill = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
@@ -20,9 +21,13 @@ class Job(BaseModel):
     description: str = Field(min_length=1, max_length=30000)
 
 
-class Comparison(Job):
-    resume_text: str = Field(min_length=1, max_length=100000)
+class GapRequest(Job):
+
     skills: list[Skill] = Field(max_length=250)
+
+
+class Comparison(GapRequest):
+    resume_text: str = Field(min_length=1, max_length=100000)
 
 
 class Requirements(BaseModel):
@@ -32,10 +37,14 @@ class Requirements(BaseModel):
     qualifications: list[str]
 
 
-class Result(Requirements):
+class Gaps(Requirements):
     matched: list[str]
     partial: dict[str, str]
     missing: list[str]
+    plan: list[Recommendation]
+
+
+class Result(Gaps):
     coverage: float | None
     similarity: float
     score: float | None
@@ -78,7 +87,7 @@ def similarity(left: str, right: str) -> float:
     return min(1.0, float(cosine_similarity(matrix[0], matrix[1])[0, 0]))
 
 
-def compare(data: Comparison) -> Result:
+def gaps(data: GapRequest) -> Gaps:
     job = extract(data.description)
     reviewed = {ALIASES.get(s.casefold(), s) for s in data.skills}
     required = set(job.required)
@@ -88,13 +97,21 @@ def compare(data: Comparison) -> Result:
         evidence = reviewed & RELATED.get(skill, set())
         if evidence:
             partial[skill] = sorted(evidence)[0]
+    missing = sorted(required - matched - partial.keys())
+    return Gaps(**job.model_dump(), matched=sorted(matched), partial=partial, missing=missing,
+                plan=recommend(missing, partial, job.optional, reviewed))
+
+
+def compare(data: Comparison) -> Result:
+    analysis = gaps(data)
     text = similarity(data.resume_text, data.description)
     coverage = score = None
-    if required:
-        fraction = (len(matched) + 0.5 * len(partial)) / len(required)
+    if analysis.required:
+        fraction = (len(analysis.matched) + 0.5 * len(analysis.partial)) / len(analysis.required)
         coverage = round(100 * fraction, 1)
         score = round(80 * fraction + 20 * text, 1)
-    return Result(**job.model_dump(), matched=sorted(matched), partial=partial,
-                  missing=sorted(required - matched - partial.keys()),
+    return Result(**analysis.model_dump(),
+
                   coverage=coverage, similarity=round(100 * text, 1), score=score)
+
 
