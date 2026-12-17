@@ -1,0 +1,403 @@
+@import "tailwindcss";
+:root {
+  font:
+    16px "Inter Variable",
+    sans-serif;
+  color: #252342;
+  background: #f6f5ff;
+  --purple: #6558d3;
+  --line: #eae8f4;
+}
+h1,
+h2,
+h3,
+.brand,
+b {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 72px);
+  margin: 22px 0;
+  letter-spacing: -0.06em;
+}
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 14px 0 30px;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+p,
+article {
+  color: #645f7a;
+  line-height: 1.65;
+  font-size: 14px;
+}
+h3,
+strong,
+b,
+article h2 {
+  color: #252342;
+}
+p {
+  margin-top: 6px;
+}
+header,
+footer,
+.row,
+.brand,
+.btn,
+.job,
+nav a,
+.pill {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.hero,
+#how {
+  width: min(1140px, 90%);
+  margin: auto;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 24px 0;
+  font-size: 14px;
+}
+.brand {
+  font-size: 23px;
+  gap: 9px;
+  color: #252342;
+}
+svg,
+em,
+a:hover,
+summary,
+button,
+.label {
+  color: var(--purple);
+  font-style: normal;
+}
+a,
+summary,
+button,
+select {
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.btn {
+  background: var(--purple);
+  color: white;
+  border-radius: 12px;
+  padding: 14px 21px;
+  gap: 12px;
+  box-shadow: 0 6px 14px #6558d32b;
+}
+.btn svg {
+  color: inherit;
+}
+.btn:hover {
+  background: #5144b8;
+  color: white;
+  transform: translateY(-2px);
+}
+.landing {
+  background: linear-gradient(#fff, #f6f5ff 53%, #fff 83%);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  align-items: center;
+  padding: 58px 0 94px;
+}
+.hero > div > p {
+  font-size: 18px;
+  max-width: 495px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 32px 0;
+}
+.stage:before,
+.stage:after {
+  content: "";
+  position: absolute;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e9e5ff;
+  z-index: -1;
+}
+.stage:after {
+  width: 99%;
+  background: transparent;
+  border: 1px solid #dcd6ff;
+}
+article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 24px;
+  box-shadow: 0 4px 16px #39288a06;
+  min-width: 0;
+}
+.stage article {
+  width: min(94%, 380px);
+  box-shadow: 0 26px 70px #36218b22;
+  border-radius: 26px;
+  padding: 30px;
+}
+small,
+.pill,
+select {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #5144b8;
+  background: #f2efff;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill,
+.pill svg {
+  color: #176950;
+  background: #eaf9f3;
+}
+.job,
+details {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+  gap: 12px;
+}
+i {
+  font: bold 20px "Inter Variable";
+  color: white;
+  background: #292545;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.job:nth-child(3n) i {
+  background: #6558d3;
+}
+.job:nth-child(4n) i {
+  background: #217a68;
+}
+.ring {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+b {
+  background: white;
+  border-radius: 50%;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+#how {
+  padding: 50px 0 80px;
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+.dash {
+  display: grid;
+  grid-template-columns: 238px 1fr;
+}
+aside {
+  background: white;
+  padding: 32px 20px;
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+nav {
+  margin: 44px 0;
+}
+nav a {
+  gap: 12px;
+  padding: 14px;
+  color: #645f7a;
+  border-radius: 12px;
+  font-size: 14px;
+}
+nav svg {
+  width: 19px;
+  color: inherit;
+}
+nav a:hover,
+nav a:first-child {
+  background: #f2efff;
+  color: #5144b8;
+}
+.dash main {
+  width: min(94%, 1200px);
+  margin: 36px auto;
+  min-width: 0;
+}
+.stats,
+.columns,
+.columns > div {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  align-content: start;
+}
+.stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 18px;
+}
+.stats h2 {
+  margin: 5px 0 0;
+}
+.stats svg {
+  float: right;
+  background: #f2efff;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.stats article:nth-child(2) svg {
+  background: #fff5df;
+  color: #a26408;
+}
+.stats article:last-child svg {
+  background: #eaf9f3;
+  color: #207659;
+}
+.columns {
+  grid-template-columns: 1.6fr minmax(340px, 1fr);
+}
+label {
+  display: block;
+  margin-top: 14px;
+  cursor: pointer;
+  accent-color: var(--purple);
+}
+label:has(:checked) {
+  text-decoration: line-through;
+}
+@media (max-width: 1100px) {
+  .dash {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    padding: 18px 4%;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 14px 0 0;
+  }
+  aside p {
+    position: absolute;
+    top: 20px;
+    right: 5%;
+  }
+}
+@media (max-width: 820px) {
+  .hero,
+  .columns {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .hero {
+    padding: 40px 0;
+  }
+  .stage:after,
+  .stage:before {
+    max-width: 440px;
+  }
+  h1 {
+    font-size: 9vw;
+  }
+  .stats svg {
+    float: none;
+  }
+  article,
+  .stage article {
+    padding: 18px;
+  }
+}
+@media (max-width: 580px) {
+  .brand {
+    font-size: 19px;
+    gap: 3px;
+  }
+  .btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+  nav a {
+    padding: 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .stats {
+    gap: 6px;
+  }
+  .stats article {
+    padding: 10px;
+  }
+  .stats p {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  .job {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .job i {
+    width: 30px;
+    height: 32px;
+  }
+  .ring {
+    width: 84px;
+    height: 84px;
+  }
+  b {
+    width: 68px;
+    height: 68px;
+    font-size: 21px;
+  }
+  .match p {
+    font-size: 12px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .hero > div > p {
+    font-size: 16px;
+  }
+}
