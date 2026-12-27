@@ -1,86 +1,171 @@
 # CareerLens
 
-See your potential. Build your future.
+**See your potential. Build your future.**
 
-Graduates often have experience from coursework but struggle to map it to job requirements. CareerLens aims to make that comparison explicit and turn gaps into practical next steps.
+[Try the live app](https://pranavi2675.github.io/CareerLens/) · [Sample résumé](docs/sample.pdf) · [Browser tests](../../actions/workflows/browser.yml) · [API and PostgreSQL tests](../../actions/workflows/api.yml)
 
-## Phase 2
+A graduate can spend hours tailoring a résumé without knowing which requirements they already meet. CareerLens compares a PDF with a job posting, shows the evidence behind the score, and turns missing skills into practical exercises. Save the role to track the application through interviews and decisions.
 
-Open /resume and choose a text-based PDF. Analyze sends the PDF bytes as application/pdf to POST /api/resumes/analyze. The browser keeps the original filename local. The server reads the request in memory, closes the document after extraction and sets Cache-Control to no-store. The response includes the full extracted text, so use this local app on a trusted computer. Skill edits live in React state until you clear them or leave the screen.
+![CareerLens landing page showing an illustrative role comparison](docs/landing.png)
 
-The endpoint returns 413 above 5 MiB, 10 pages or 100,000 extracted characters, 415 for incorrect type or signature and 422 for unreadable, password-protected or textless documents. Scanned pages need OCR elsewhere. Complex layouts may change reading order. These limits are intended for local use. Public deployment would require additional resource isolation and request controls.
+## Try it in two minutes
 
-Follow frontend/src/pages/Resume.tsx → frontend/src/analyze.ts → backend/app/main.py → backend/app/resume.py → backend/app/skills.py. PyMuPDF reads each page in sorted order. Regular expressions match known aliases and return one label per skill. For example, React.js maps to React while JS alone maps to JavaScript. A mention does not establish proficiency. Abbreviations may create false positives, unknown skills may be missed, and education and project snippets are keyword hints. The tests in backend/tests/test_resume.py generate PDFs in memory. frontend/src/pages/Resume.test.tsx tests the review flow with mocked responses.
+1. Download the [synthetic résumé](docs/sample.pdf). Open [Match my résumé](https://pranavi2675.github.io/CareerLens/#/resume), select the PDF, then choose **Analyze résumé**.
+2. Verify Python, PostgreSQL and Git. Enter **Sample Studio** and **Backend Engineer**. Paste the following posting.
 
-## Phase 5 — application tracker
+   > Python SQL Docker. AWS preferred.
 
-Visit /applications to add or edit applications. After a comparison, Track this application opens a draft with company, role and score. Save explicitly to persist it. The landing page keeps a labeled example. The dashboard at /dashboard uses only saved records.
+3. **Calculate match** should show Python as matched, SQL as partial through PostgreSQL, Docker as missing and AWS as optional. Expand Docker to see the exercise and project.
+4. Choose **Track this application**, review the draft and save. Move the card in Kanban, then open Overview. The chart and stage totals come from saved records.
 
-Use List or Kanban. Drag cards between stages or choose a status from the menu. Edit an interview to set its date. Leaving Interview clears that date. Deletion requires confirmation and is permanent. Search matches company or role, and combines with the status filter and sorting.
+<details>
+<summary>View the comparison and learning plan</summary>
 
-### Storage and API
+![Comparison of the synthetic résumé with the sample backend role](docs/match.png)
 
-    React → frontend/src/applications.ts → Vite proxy → FastAPI
-        → backend/app/applications.py → SQLAlchemy session → SQLite
-        → GET /api/dashboard → summary cards and Recharts
+</details>
 
-The single-user database is created on first use at %LOCALAPPDATA%\CareerLens\applications.db on Windows. Other systems default to ~/CareerLens/applications.db. Back up the file with the server stopped. Set CAREERLENS_DATABASE_URL in the backend process environment to override the SQLAlchemy URL. Only SQLite has been tested. The app creates missing tables but does not migrate existing schemas. Keep the unauthenticated API on localhost.
+## Two ways to run CareerLens
 
-- POST /api/applications accepts company, role, applied (YYYY-MM-DD), status, optional interview date, HTTP(S) link and score from 0 through 100. The tracker never stores PDF contents or job descriptions.
-- GET /api/applications?q=engineer&status=Applied&sort=newest lists results. Other sort keys are oldest, company, role and score.
-- GET, PUT and DELETE /api/applications/{id} read, replace or delete one record.
-- GET /api/dashboard counts all stages, averages recorded scores including zero, lists up to three recent records and the next three interviews, and returns daily activity for 14 days. Upcoming means Interview with a date today or later on the server. Reopen the overview to refresh it.
-- Run the backend and frontend tests below. Tracker tests use isolated temporary SQLite files and mocked browser requests.
+| | Public portfolio | Full stack |
+|---|---|---|
+| Interface | React 19, TypeScript, Tailwind CSS, Lucide, Recharts | Same React components |
+| PDF reader | PDF.js in a browser worker | PyMuPDF in FastAPI |
+| Comparison | TypeScript TF-IDF and cosine similarity | Python and scikit-learn |
+| Applications | Browser local storage | SQLAlchemy 2 with SQLite or PostgreSQL |
+| Hosting | GitHub Pages, hash routes | Local development or a single-owner Docker service |
+
+The public edition processes documents on the device. It never calls the Python API. Its profile, checklist and applications persist in the current browser profile. Clearing site data removes them. Avoid shared browser profiles for private information. The public demo has no cloud account or cross-device sync.
+
+In the full-stack edition, the API receives résumé bytes and the text used for comparison. It processes documents in memory and stores only explicitly saved application fields in the database. Profile preferences and learning progress remain in the browser in both editions. A saved role can prefill the next comparison, and importing saved skills is opt-in.
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    UI[React + TypeScript] -->|Full stack| API[FastAPI + Pydantic]
+    API --> PDF[PyMuPDF]
+    PDF --> Skills[Skill rules]
+    API --> Skills
+    Skills --> Match[scikit-learn + coverage]
+    Match --> Plan[Learning activities]
+    API --> ORM[SQLAlchemy]
+    ORM --> DB[(SQLite or PostgreSQL)]
+    UI -->|GitHub Pages| Browser[PDF.js + TypeScript scoring]
+    Browser --> Local[(Browser storage)]
+~~~
+
+| Location | Purpose |
+|---|---|
+| [backend/app](backend/app) | Request validation, résumé parsing, matching, learning plans and transactional persistence |
+| [backend/tests](backend/tests) | Generated PDFs, isolated databases, scoring and owner access tests |
+| [frontend/src/pages](frontend/src/pages) | Landing, dashboard, résumé review and profile |
+| [frontend/src/components](frontend/src/components) | Job form, learning checklist, tracker and application editor |
+| [frontend/src/browserMatch.ts](frontend/src/browserMatch.ts) | Browser scoring using the exported skill catalog |
+| [frontend/walkthrough.pw.ts](frontend/walkthrough.pw.ts) | Chromium walkthrough and screenshot generation |
+
+## How scoring works
+
+[The Python implementation](backend/app/matching.py) normalizes aliases, separates preferred requirements and compares unique core skills against the reviewed list. Each exact match earns one point. A general SQL requirement earns half a point for PostgreSQL, MySQL or SQLite if SQL itself is absent. Missing skills earn zero.
+
+~~~
+coverage = (exact matches + 0.5 × partial matches) / core skills
+score    = 100 × (0.8 × coverage + 0.2 × cosine similarity)
+~~~
+
+The vectorizer fits the two original texts together, uses sublinear term frequency and discounts common English words. Editing skill chips changes coverage only. Optional skills can affect text similarity. No recognized core skills means no overall score. Education and experience excerpts are for review.
+
+The 80/20 split is a design choice. The score describes overlap and cannot establish eligibility, proficiency or hiring odds. Tokenization and PDF reading order can produce small differences between editions.
+
+**Learning priorities** follow the comparison. Missing core skills come first, followed by partial matches and missing optional skills. The [catalog](backend/app/activities.txt) provides a learning objective, exercise and project for each of 69 skills. Checking a task does not increase the match score.
+
+### Evaluation
+
+[The evaluation script](backend/evaluate.py) measures exact core skill overlap on hand-labeled synthetic pairs. It compares predicted and expected skill sets and repeats each comparison.
+
+| Set | Pairs | First observed precision / recall / F1 | After fixes |
+|---|---:|---|---|
+| Original | 10 | 0.917 / 0.917 / 0.917 | 12 true positives, zero false positives or misses |
+| Additional | 8 | 0.900 / 0.900 / 0.900 | 10 true positives, zero false positives or misses |
+
+The first set revealed missing Spark aliases and confusion between Excel and the verb “excel.” The second caught missing Airflow terminology and “No Java required.” Both sets now serve as regression checks. All 18 results repeated consistently. These small examples were used during development and cannot estimate real-world accuracy.
 
 ## Run locally
 
-Tested with Node 24.21 and Python 3.12. Exact dependencies are in frontend/package-lock.json and backend/requirements.txt. In a fresh checkout on Windows use two PowerShell terminals from the repository root.
+Use Python 3.12 and Node.js 24. Exact versions are in [requirements.txt](backend/requirements.txt) and [package-lock.json](frontend/package-lock.json). Start from a fresh checkout.
 
-Backend
+~~~sh
+git clone https://github.com/pranavi2675/CareerLens.git
+cd CareerLens
+~~~
 
-    cd backend
-    python -m venv .venv
-    .venv\Scripts\python -m pip install -r requirements.txt
-    .venv\Scripts\python -m pytest -q
-    .venv\Scripts\python -m uvicorn app.main:app --port 8000
+**Terminal 1** — API
 
-Frontend
+~~~sh
+cd backend
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS or Linux instead
+# source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+~~~
 
-    cd frontend
-    npm.cmd ci
-    npm.cmd test
-    npm.cmd run build
-    npm.cmd run dev -- --host 127.0.0.1 --strictPort
+**Terminal 2** — web client
 
-Visit http://127.0.0.1:5173. For repeat starts use only the last command in each directory. The optional frontend/.env.example shows the API_TARGET setting for changing the proxy destination. No API keys are needed.
+~~~sh
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --strictPort
+~~~
 
-## Code map
+Open [the app](http://127.0.0.1:5173) or [interactive API docs](http://127.0.0.1:8000/docs). Vite proxies /api to port 8000. Copy [frontend/.env.example](frontend/.env.example) to frontend/.env to change API_TARGET. The local development API has no authentication. Keep it on loopback.
 
-- frontend/src/main.tsx routes pages and loads Dashboard on demand.
-- frontend/src/components/Shared.tsx provides branding and a reusable role preview.
-- frontend/src/pages contains both screens and React Testing Library tests.
-- frontend/src/demo.ts holds sample data. The chart groups applications by day and includes zero-count days.
-- frontend/src/style.css defines typography, layout and responsive rules alongside Tailwind utilities.
-- backend/app/main.py defines the API contract. backend/tests checks its status and JSON.
+SQLite initializes on first use at %LOCALAPPDATA%/CareerLens/applications.db on Windows or ~/CareerLens/applications.db elsewhere. Stop the API before copying the database for backup. Set CAREERLENS_DATABASE_URL in the API process environment for PostgreSQL. Existing SQLite data is not automatically migrated.
 
-Job description processing and matching are planned for Phase 3.
+## API reference
 
+| Method and path | Behavior |
+|---|---|
+| GET /api/health | Process health |
+| POST /api/resumes/analyze | Raw application/pdf body, up to 5 MiB, 10 pages and 100,000 extracted characters |
+| POST /api/jobs/analyze | JSON company, title and description |
+| POST /api/skill-gaps | Job fields plus reviewed skills |
+| POST /api/matches | Job fields, skills and resume_text |
+| GET /api/applications | Search q, filter status, sort by newest, oldest, company, role or score |
+| POST /api/applications | Save company, role, applied date and optional status, interview date, link and score |
+| GET / PUT / DELETE /api/applications/{id} | Read, replace or permanently delete one record |
+| GET /api/dashboard | Counts, recorded-score average, recent applications, upcoming interviews and daily activity |
 
-## Phase 3 — job comparison
+## Verification and releases
 
-Open /resume. Paste a posting to preview it, or upload a PDF and review your skills first. Edits invalidate the previous comparison. The tracker receives a draft only when you choose Track this application.
+From backend with the virtual environment activated:
 
-- POST /api/jobs/analyze accepts title, company and description. The response separates core and optional skills and includes experience and qualification excerpts.
-- POST /api/matches also takes resume_text and a reviewed skills array. See /docs for JSON schemas. Neither route saves the comparison.
-- backend/app/matching.py computes 80% reviewed coverage plus 20% cosine similarity between TF-IDF vectors fitted on the two original documents. These weights are design choices. Each core skill counts once. SQL earns half credit for PostgreSQL, SQLite or MySQL if SQL is absent. Optional mentions affect only the full-text component. Without recognized core skills the overall score is null.
-- frontend/src/components/JobMatch.tsx displays the breakdown. Skills are dictionary-based. Ambiguous keywords, optional clauses, abbreviations and unsupported skills can lead to errors. Experience and education are informational. The score cannot establish eligibility or predict an offer.
-- From backend run .venv\Scripts\python evaluate.py for ten hand-labeled synthetic pairs. Exact core match micro precision, recall and F1 each measured 0.917 (11 true positives, one false positive and one missed skill). Ten repeat runs agreed. The dictionary missed Spark and treated the verb excel as a tool. This small diagnostic set does not validate the overall score or real-world performance.
+~~~sh
+python -m pytest -q
+python evaluate.py
+python export_catalog.py
+~~~
 
-## Phase 4 — learning plan
+Regenerate the browser catalog after changing aliases, exercises or stop words. From frontend:
 
-At /resume upload a PDF, review the skills and calculate a match. Expand a skill in Learning plan and check off learning, exercise and project steps. The next unfinished activity appears above the list. Recalculating for another posting reuses completed activities by skill. The first unfinished skill in priority order comes first in the suggestion, with alphabetical ordering within each priority.
+~~~sh
+npm test
+npm run build
+npm run pages
+npx playwright install chromium
+npm run walkthrough
+~~~
 
-POST /api/matches includes the plan. POST /api/skill-gaps accepts company, title, description and reviewed skills without résumé text. Both use gaps() in backend/app/matching.py. The recommend() function in backend/app/learning.py assigns high priority to absent core skills, medium to partial matches and low to absent optional skills. Exact matches are excluded. The catalog in backend/app/activities.txt contains one pipe-delimited row per skill with a learning objective, exercise and project. Backend tests enforce catalog coverage. Priorities depend on the keyword classifier and can be wrong for ambiguous requirements.
+The walkthrough uses synthetic data, tests persistence and checks layouts at 360, 768 and 1366 pixels. CI uploads screenshots. The browser edition is published from the root of the gh-pages branch using frontend/pages-dist and a .nojekyll file. Updates to main alone do not republish the site.
 
-frontend/src/components/LearningPlan.tsx stores only checked step identifiers in localStorage under careerlens.learning.v1. This browser profile shares that progress across roles. Reset plan progress clears steps for the displayed skills across roles after confirmation. Clearing the résumé does not delete progress. If storage is blocked, progress may disappear when the component closes. Match scores still use reviewed skills and résumé text. No account or cloud sync is involved.
+The [Dockerfile](Dockerfile) builds the React client and serves it through the owner-only app.production:app entrypoint. Set CAREERLENS_PASSWORD to a generated secret of at least 24 characters and sign in as owner. Use HTTPS. Only the health probe is public. The [Render blueprint](render.yaml) requests a free web service and free PostgreSQL instance. [Free Render databases expire after 30 days](https://render.com/docs/free). Export important data before expiry.
+
+## Limitations and next steps
+
+- Text-based PDFs only. Scans need OCR, and columns can change reading order.
+- Keyword rules can miss unfamiliar tools, ambiguous wording or complex negation. Review extracted skills before relying on them.
+- The Docker edition is a private single-owner workspace. Multi-user accounts, tenant isolation, migration tooling and password recovery would be needed before operating a shared service.
+- The next evaluation should use an independently labeled collection of diverse postings and résumés with consent.
 
