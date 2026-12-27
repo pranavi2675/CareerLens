@@ -5,6 +5,7 @@ import JobMatch from "./JobMatch";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 function fill() {
   for (const [name, value] of [
@@ -74,4 +75,23 @@ it("handles request failure", async () => {
   fill();
   fireEvent.click(screen.getByText("Analyze job"));
   await screen.findByRole("alert");
+});
+
+it("keeps Pages analysis local until the visitor chooses Render", async () => {
+  vi.stubEnv("VITE_BROWSER_ONLY", "true");
+  vi.stubEnv("VITE_RENDER_API", "https://example.onrender.com");
+  const send = vi.fn(async () => ({ ok: true, json: async () => job }));
+  vi.stubGlobal("fetch", send);
+  render(<JobMatch skills={[]} />);
+  fill();
+  fireEvent.click(screen.getByText("Analyze job"));
+  await screen.findByText("Core skills (3)");
+  expect(send).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByLabelText(/Use Python analysis/));
+  fireEvent.click(screen.getByText("Analyze job"));
+  await screen.findByText("Core skills (3)");
+  expect(send).toHaveBeenCalledWith(
+    "https://example.onrender.com/api/jobs/analyze",
+    expect.objectContaining({ credentials: "omit" }),
+  );
 });

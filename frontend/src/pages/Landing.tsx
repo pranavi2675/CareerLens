@@ -45,8 +45,8 @@ export default function Landing() {
       <main>
         {import.meta.env.VITE_BROWSER_ONLY === "true" && (
           <p className="edition">
-            Browser edition · PDFs stay on this device. Applications and
-            preferences are saved in this browser.
+            Browser edition · Optional Python matching on Render. Applications
+            and preferences are saved in this browser.
           </p>
         )}
         <section className="hero">

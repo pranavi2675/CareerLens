@@ -35,7 +35,7 @@ A graduate can spend hours tailoring a résumé without knowing which requiremen
 | Applications | Browser local storage | SQLAlchemy 2 with SQLite or PostgreSQL |
 | Hosting | GitHub Pages, hash routes | Local development or a single-owner Docker service |
 
-The public edition processes documents on the device. It never calls the Python API. Its profile, checklist and applications persist in the current browser profile. Clearing site data removes them. Avoid shared browser profiles for private information. The public demo has no cloud account or cross-device sync.
+The public edition processes documents on the device. Matching runs locally by default. Select **Use Python analysis on Render** to send job details and, for résumé comparisons, extracted text and reviewed skills to the [live FastAPI service](https://careerlens-matching-pranavi2675.onrender.com/docs). The PDF file stays in the browser. Its profile, checklist and applications persist in the current browser profile. Clearing site data removes them. Avoid shared browser profiles for private information. The public demo has no cloud account or cross-device sync.
 
 In the full-stack edition, the API receives résumé bytes and the text used for comparison. It processes documents in memory and stores only explicitly saved application fields in the database. Profile preferences and learning progress remain in the browser in both editions. A saved role can prefill the next comparison, and importing saved skills is opt-in.
 
@@ -170,8 +170,9 @@ The [Dockerfile](Dockerfile) builds the React client and serves it through the o
 - The next evaluation should use an independently labeled collection of diverse postings and résumés with consent.
 
 
-## Optional Render matching service for Pages
+## Live Render matching service for Pages
 
-The default [blueprint](render.yaml) requests one free Docker web service. It uses Dockerfile.public and has no tracker routes, database or PDF upload. Use the URL shown in your own Render dashboard. From the repository root run `python backend/check_render.py https://YOUR-SERVICE.onrender.com` before building Pages. Set VITE_RENDER_API to that verified HTTPS origin without a trailing slash for the Pages build. Never place credentials in Vite variables.
+The [health endpoint](https://careerlens-matching-pranavi2675.onrender.com/api/health) may take a minute to respond after idle periods. The default [blueprint](render.yaml) requests one free Docker web service. It uses Dockerfile.public and has no tracker routes, database or PDF upload. Use the URL shown in your own Render dashboard. From the repository root run `python backend/check_render.py https://YOUR-SERVICE.onrender.com` before building Pages. Set VITE_RENDER_API to that verified HTTPS origin without a trailing slash for the Pages build. Never place credentials in Vite variables.
 
 With this setting visitors may opt into sending the posting and, for a comparison, extracted résumé text and reviewed skills to the Python service. Without opt-in, matching stays local. The service allows browser requests from https://pranavi2675.github.io. CORS does not authenticate callers. Keep private data routes out of this service.
+

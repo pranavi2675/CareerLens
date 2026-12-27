@@ -82,7 +82,7 @@ export default function Resume() {
             <p className="flex gap-2 py-4">
               <ShieldCheck className="shrink-0" />
               {import.meta.env.VITE_BROWSER_ONLY === "true"
-                ? "Browser edition. Your PDF stays on this device. The reader"
+                ? "The PDF stays on this device. Optional Render matching sends extracted text only if you choose it. The reader"
                 : "Your PDF and comparison inputs are sent to the CareerLens API. The server"}
               processes the file in memory. Results and edits clear when you
               leave this page.
