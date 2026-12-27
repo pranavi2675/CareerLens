@@ -31,7 +31,9 @@ def database():
         folder = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CareerLens"
         folder.mkdir(parents=True, exist_ok=True)
         url = "sqlite:///" + (folder / "applications.db").as_posix()
-    engine = create_engine(url)
+    if url.startswith(("postgres://", "postgresql://")):
+        url = "postgresql+psycopg://" + url.split("://", 1)[1]
+    engine = create_engine(url, pool_pre_ping=True)
     Base.metadata.create_all(engine)
     return engine
 
@@ -39,3 +41,4 @@ def database():
 def session():
     with Session(database(), expire_on_commit=False) as db:
         yield db
+

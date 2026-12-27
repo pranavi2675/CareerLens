@@ -28,7 +28,14 @@ export default function Landing() {
     <div className="landing">
       <header>
         <Brand />
-        <a className="hidden sm:block ml-auto mr-8" href="#how">
+        <a
+          className="hidden sm:block ml-auto mr-8"
+          href="#how"
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById("how")?.scrollIntoView();
+          }}
+        >
           How it works
         </a>
         <Link className="btn" to="/dashboard">

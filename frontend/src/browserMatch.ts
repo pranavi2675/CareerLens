@@ -58,10 +58,16 @@ export function compare(description: string, skills: string[], text?: string) {
     for (const clause of line.split(
       /;|(?<=\.)\s+|,\s*(?=(?:preferred|optional|required)\b|[^,;]{1,50}\s+(?:is |are )?(?:preferred|optional|a plus)\b)|\s+(?:but|and)\s+(?=[^,;]{1,40}\s+(?:is |are )?(?:preferred|optional|a plus)\b)/i,
     )) {
+      if (
+        /^\s*(?:no\s+[\w+#. -]{1,45}|[\w+#. -]{1,45}\s+not)\s+(?:required|needed)[.!]?\s*$/i.test(
+          clause,
+        )
+      )
+        continue;
       const cue = clause.match(
         /\b(preferred|optional|bonus|nice[ -]to[ -]have|a plus|desirable|required|must[ -]have|essential|requirements|mandatory|responsibilities)\b/i,
       );
-      const opt:boolean = cue
+      const opt: boolean = cue
         ? /^(pref|opt|bon|nice|a plus|des)/i.test(cue[0])
         : preferred;
       const names = detect(clause);
@@ -129,4 +135,3 @@ export function compare(description: string, skills: string[], text?: string) {
     score: core.size ? round(fraction * 80 + sim * 20) : null,
   };
 }
-

@@ -1,0 +1,38 @@
+name: API and PostgreSQL
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/api.yml', 'Dockerfile']
+permissions:
+  contents: read
+jobs:
+  full-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      database:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ephemeral-ci-only
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: cd backend && python -m pytest -q && python evaluate.py
+      - run: docker build -t careerlens .
+      - name: Smoke test the production container
+        run: |
+          set -eu
+          export CAREERLENS_PASSWORD=$(openssl rand -hex 24)
+          export CAREERLENS_DATABASE_URL=postgresql://postgres:ephemeral-ci-only@localhost:5432/postgres
+          docker run -d --name careerlens --network host -e CAREERLENS_DATABASE_URL -e CAREERLENS_PASSWORD careerlens
+          curl -fsS --retry 15 --retry-delay 2 --retry-connrefused http://localhost:8000/api/health
+          curl -fsS -u owner:$CAREERLENS_PASSWORD http://localhost:8000/dashboard | grep 'id="root"'
+          curl -fsS -u owner:$CAREERLENS_PASSWORD -H 'Content-Type: application/json' -d '{"company":"Example","role":"Engineer","applied":"2025-01-01"}' http://localhost:8000/api/applications
+          curl -fsS -u owner:$CAREERLENS_PASSWORD http://localhost:8000/api/dashboard | python -c "import json,sys; assert json.load(sys.stdin)['total']==1"

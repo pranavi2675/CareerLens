@@ -8,7 +8,7 @@ from .applications import router
 from .matching import GapRequest, Gaps, gaps, Comparison, Job, Requirements, Result, compare, extract
 from .resume import Analysis, analyze_pdf
 
-app = FastAPI(title="CareerLens", version="0.5.0")
+app = FastAPI(title="CareerLens", version="1.0.0")
 app.include_router(router)
 LIMIT = 5 * 1024 * 1024
 # Keep PyMuPDF calls serial and off the asynchronous HTTP event loop.
@@ -57,4 +57,5 @@ def match(data: Comparison, response: Response) -> Result:
 def skill_gaps(data: GapRequest, response: Response) -> Gaps:
     response.headers["Cache-Control"] = "no-store"
     return gaps(data)
+
 

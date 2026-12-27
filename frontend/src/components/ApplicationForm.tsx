@@ -134,7 +134,11 @@ export default function ApplicationForm({
               defaultValue={initial.link ?? ""}
             />
           </label>
-          <p>Only these fields are saved on this computer.</p>
+          <p>
+            {import.meta.env.VITE_BROWSER_ONLY === "true"
+              ? "Saved in this browser. Clearing site data removes these records."
+              : "Only these fields are saved in the application database."}
+          </p>
           {error && <p role="alert">{error}</p>}
           <div className="row gap-5 mt-6 justify-end">
             <button type="button" onClick={close}>

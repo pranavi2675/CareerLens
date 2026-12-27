@@ -17,9 +17,9 @@ CASES = [
 ]
 
 
-def evaluate():
+def evaluate(cases):
     tp = fp = fn = consistent = 0
-    for resume, description, expected in CASES:
+    for resume, description, expected in cases:
         data = Comparison(title="Developer", company="Example", description=description,
                           resume_text=resume, skills=skills_in(resume))
         result = compare(data)
@@ -31,9 +31,23 @@ def evaluate():
         if actual != expected:
             print(description, "extra", actual - expected, "missed", expected - actual)
     print(f"TP={tp} FP={fp} FN={fn} precision={tp/(tp+fp):.3f} recall={tp/(tp+fn):.3f} "
-          f"F1={2*tp/(2*tp+fp+fn):.3f} repeatable={consistent}/{len(CASES)}")
+          f"F1={2*tp/(2*tp+fp+fn):.3f} repeatable={consistent}/{len(cases)}")
 
 
 if __name__ == "__main__":
-    evaluate()
+    print("Regression examples")
+    evaluate(CASES)
+    print("Additional examples")
+    evaluate([
+        ("PySpark and PostgreSQL", "Apache Spark and Postgres", {"Apache Spark","PostgreSQL"}),
+        ("Excel and Power BI", "Must excel in communication. PowerBI", {"Power BI"}),
+        ("Rust", "Maintain Rust services", {"Rust"}),
+        ("AWS and Docker", "Docker required, AWS preferred", {"Docker"}),
+        ("React.js", "ReactJS and JavaScript", {"React"}),
+        ("Java and Spring Boot", "No Java required. Spring Boot", {"Spring Boot"}),
+        ("Python and Airflow", "Python and Airflow", {"Python","Apache Airflow"}),
+        ("C# and .NET", "C# required. Nice to have .NET", {"C#"}),
+    ])
+
+
 

@@ -66,3 +66,4 @@ Ruby|Study enumerables and blocks.|Group applications by month using group_by.|B
 Scala|Learn case classes and collection transformations.|Aggregate role counts using immutable collections.|Build a batch reporting tool with tests for malformed rows.
 Bash|Learn quoting, loops and exit codes.|Count lines in files whose names contain spaces.|Build a project health script that reports failed checks.
 Apache Spark|Learn partitions and lazy evaluation.|Aggregate a local CSV with PySpark and inspect the execution plan.|Build a batch pipeline summarizing application trends by month.
+Apache Airflow|Learn DAG scheduling, tasks and retries.|Create a local extract and transform DAG with a retry policy.|Build a daily job-posting import with duplicate checks and failure reports.

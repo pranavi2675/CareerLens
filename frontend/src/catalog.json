@@ -65,6 +65,7 @@
     "Rust",
     "PHP",
     "Ruby",
+    "Apache Airflow|Airflow",
     "Apache Spark|Spark|PySpark",
     "Scala",
     "Bash"
@@ -409,6 +410,11 @@
       "learn": "Learn partitions and lazy evaluation.",
       "exercise": "Aggregate a local CSV with PySpark and inspect the execution plan.",
       "project": "Build a batch pipeline summarizing application trends by month."
+    },
+    "Apache Airflow": {
+      "learn": "Learn DAG scheduling, tasks and retries.",
+      "exercise": "Create a local extract and transform DAG with a retry policy.",
+      "project": "Build a daily job-posting import with duplicate checks and failure reports."
     }
   },
   "stop": [

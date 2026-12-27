@@ -63,6 +63,8 @@ def extract(description: str) -> Requirements:
         if re.search(r"\b(?:degree|diploma|bachelor|master|phd|b\.?tech|m\.?tech|b\.?sc|certification)\b", line, re.I):
             qualifications.append(line[:350])
         for clause in re.split(r";|(?<=\.)\s+|,\s*(?=(?:preferred|optional|required)\b|[^,;]{1,50}\s+(?:is |are )?(?:preferred|optional|a plus)\b)|\s+(?:but|and)\s+(?=[^,;]{1,40}\s+(?:is |are )?(?:preferred|optional|a plus)\b)", line, flags=re.I):
+            if re.fullmatch(r"\s*(?:no\s+[\w+#. -]{1,45}|[\w+#. -]{1,45}\s+not)\s+(?:required|needed)[.!]?\s*", clause, re.I):
+                continue
             cue = re.search(r"\b(preferred|optional|bonus|nice[ -]to[ -]have|a plus|desirable|required|must[ -]have|essential|requirements|mandatory|responsibilities)\b", clause, re.I)
             preferred = preferred_section
             if cue:
@@ -113,5 +115,6 @@ def compare(data: Comparison) -> Result:
     return Result(**analysis.model_dump(),
 
                   coverage=coverage, similarity=round(100 * text, 1), score=score)
+
 
 

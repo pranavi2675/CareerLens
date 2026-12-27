@@ -63,3 +63,8 @@ def test_optional_clause():
     parsed = extract("Python required, Docker preferred")
     assert parsed.required == ["Python"]
     assert parsed.optional == ["Docker"]
+
+
+def test_negative_requirements():
+    from app.matching import extract
+    assert extract("No Java required. Docker is not needed. Airflow").required == ["Apache Airflow"]
