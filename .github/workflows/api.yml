@@ -36,3 +36,10 @@ jobs:
           curl -fsS -u owner:$CAREERLENS_PASSWORD http://localhost:8000/dashboard | grep 'id="root"'
           curl -fsS -u owner:$CAREERLENS_PASSWORD -H 'Content-Type: application/json' -d '{"company":"Example","role":"Engineer","applied":"2025-01-01"}' http://localhost:8000/api/applications
           curl -fsS -u owner:$CAREERLENS_PASSWORD http://localhost:8000/api/dashboard | python -c "import json,sys; assert json.load(sys.stdin)['total']==1"
+      - name: Test public Render image without database credentials
+        run: |
+          set -eu
+          docker build -f Dockerfile.public -t public-api .
+          docker run -d --name public-api -p 8080:8000 public-api
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8080/api/health
+          curl -fsS -H 'Content-Type: application/json' -d '{"company":"Example","title":"Engineer","description":"Python SQL Docker","resume_text":"Python MySQL","skills":["Python","MySQL"]}' http://localhost:8080/api/matches | python -c "import json,sys; assert json.load(sys.stdin)['coverage']==50"

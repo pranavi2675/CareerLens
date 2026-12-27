@@ -160,7 +160,7 @@ npm run walkthrough
 
 The walkthrough uses synthetic data, tests persistence and checks layouts at 360, 768 and 1366 pixels. CI uploads screenshots. The browser edition is published from the root of the gh-pages branch using frontend/pages-dist and a .nojekyll file. Updates to main alone do not republish the site.
 
-The [Dockerfile](Dockerfile) builds the React client and serves it through the owner-only app.production:app entrypoint. Set CAREERLENS_PASSWORD to a generated secret of at least 24 characters and sign in as owner. Use HTTPS. Only the health probe is public. The [Render blueprint](render.yaml) requests a free web service and free PostgreSQL instance. [Free Render databases expire after 30 days](https://render.com/docs/free). Export important data before expiry.
+The [Dockerfile](Dockerfile) builds the React client and serves it through the owner-only app.production:app entrypoint. Set CAREERLENS_PASSWORD to a generated secret of at least 24 characters and sign in as owner. Use HTTPS. Only the health probe is public. The [private owner blueprint](render-owner.yaml) requests a free web service and free PostgreSQL instance. [Free Render databases expire after 30 days](https://render.com/docs/free). Export important data before expiry.
 
 ## Limitations and next steps
 
@@ -169,3 +169,9 @@ The [Dockerfile](Dockerfile) builds the React client and serves it through the o
 - The Docker edition is a private single-owner workspace. Multi-user accounts, tenant isolation, migration tooling and password recovery would be needed before operating a shared service.
 - The next evaluation should use an independently labeled collection of diverse postings and résumés with consent.
 
+
+## Optional Render matching service for Pages
+
+The default [blueprint](render.yaml) requests one free Docker web service. It uses Dockerfile.public and has no tracker routes, database or PDF upload. Use the URL shown in your own Render dashboard. From the repository root run `python backend/check_render.py https://YOUR-SERVICE.onrender.com` before building Pages. Set VITE_RENDER_API to that verified HTTPS origin without a trailing slash for the Pages build. Never place credentials in Vite variables.
+
+With this setting visitors may opt into sending the posting and, for a comparison, extracted résumé text and reviewed skills to the Python service. Without opt-in, matching stays local. The service allows browser requests from https://pranavi2675.github.io. CORS does not authenticate callers. Keep private data routes out of this service.

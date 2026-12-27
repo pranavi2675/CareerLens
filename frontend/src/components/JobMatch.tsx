@@ -126,9 +126,11 @@ export default function JobMatch({ text, skills }: Props) {
     key: string;
     data: Requirements | Comparison;
   }>();
+  const server = import.meta.env.VITE_RENDER_API || "";
+  const [online, setOnline] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const key = JSON.stringify([job, skills, !!text]);
+  const key = JSON.stringify([job, skills, !!text, online]);
   const data = response?.key === key ? response.data : null;
   function update(field: keyof typeof job, value: string) {
     setJob({ ...job, [field]: value });
@@ -142,24 +144,31 @@ export default function JobMatch({ text, skills }: Props) {
     setError("");
     setResponse(undefined);
     try {
-      if (import.meta.env.VITE_BROWSER_ONLY === "true") {
+      if (import.meta.env.VITE_BROWSER_ONLY === "true" && !online) {
         const { compare } = await import("../browserMatch");
         setResponse({ key, data: compare(job.description, skills, text) });
         return;
       }
-      const r = await fetch(text ? "/api/matches" : "/api/jobs/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify(
-          text ? { ...job, resume_text: text, skills } : job,
-        ),
-      });
+      const r = await fetch(
+        (online ? server : "") + (text ? "/api/matches" : "/api/jobs/analyze"),
+        {
+          credentials: "omit",
+          signal: AbortSignal.timeout(90000),
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify(
+            text ? { ...job, resume_text: text, skills } : job,
+          ),
+        },
+      );
       if (!r.ok) throw Error();
       setResponse({ key, data: await r.json() });
     } catch {
       setError(
-        "Could not analyze this posting. Check your entries, then retry.",
+        online
+          ? "Render is unavailable or rejected the input. Retry or uncheck Python analysis to use this device."
+          : "Could not analyze this posting. Check your entries, then retry.",
       );
     } finally {
       setBusy(false);
@@ -176,6 +185,23 @@ export default function JobMatch({ text, skills }: Props) {
           ? "Compare your reviewed skills and original résumé text with a role."
           : "Preview job requirements here. Upload a résumé above to calculate a match."}
       </p>
+      {server && (
+        <label className="optin">
+          <input
+            type="checkbox"
+            disabled={busy}
+            checked={online}
+            onChange={(e) => {
+              setOnline(e.target.checked);
+              setResponse(undefined);
+              setError("");
+            }}
+          />
+          Use Python analysis on Render. Sends job details
+          {text ? " plus extracted résumé text and reviewed skills" : ""}. The
+          first request may take a minute.
+        </label>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
