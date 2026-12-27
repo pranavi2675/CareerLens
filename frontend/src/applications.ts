@@ -51,6 +51,12 @@ export async function request<T>(
   method = "GET",
   body?: Entry,
 ): Promise<T | void> {
+  if (import.meta.env.VITE_BROWSER_ONLY === "true")
+    return (await import("./browserStore")).localRecords(
+      path,
+      method,
+      body,
+    ) as T;
   const response = await fetch("/api/" + path, {
     method,
     cache: "no-store",

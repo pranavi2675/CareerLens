@@ -1,3 +1,4 @@
+import { profile } from "./Profile";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FileUp, ShieldCheck, X } from "lucide-react";
@@ -28,7 +29,20 @@ export default function Resume() {
     try {
       const data = await analyze(file);
       setResult(data);
-      edit(data.skills);
+      const saved = profile();
+      const additions = saved.useSkills
+        ? saved.skills
+            .split(",")
+            .map((s) => s.trim())
+            .filter((s) => s && s.length <= 60)
+        : [];
+      edit(
+        [
+          ...new Map(
+            [...additions, ...data.skills].map((s) => [s.toLowerCase(), s]),
+          ).values(),
+        ].slice(0, 250),
+      );
       choose(undefined);
     } catch (e) {
       warn(e instanceof Error ? e.message : "Try another PDF.");
@@ -67,7 +81,9 @@ export default function Resume() {
             </div>
             <p className="flex gap-2 py-4">
               <ShieldCheck className="shrink-0" />
-              Your PDF is sent to the local API only when you select Analyze. It
+              {import.meta.env.VITE_BROWSER_ONLY === "true"
+                ? "Browser edition. Your PDF stays on this device. The reader"
+                : "Your PDF and comparison inputs are sent to the CareerLens API. The server"}
               processes the file in memory. Results and edits clear when you
               leave this page.
             </p>
@@ -87,8 +103,8 @@ export default function Resume() {
                 <button onClick={clear}>Clear & start over</button>
               </div>
               <p>
-                These are keyword matches. Remove incorrect suggestions and add
-                anything we missed.
+                Review detected skills and any enabled profile skills. Remove
+                incorrect suggestions and add anything we missed.
               </p>
               <div className="flex flex-wrap gap-2 my-5">
                 {skills.length === 0 && (

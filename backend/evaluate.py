@@ -7,7 +7,7 @@ CASES = [
     ("Python and PostgreSQL", "Python SQL Docker", {"Python"}),
     ("ReactJS and TS", "React.js and TypeScript; AWS preferred", {"React", "TypeScript"}),
     ("JavaScript and GitHub", "Java Git", set()),
-    ("Python, Spark", "Python and Spark", {"Python", "Spark"}),
+    ("Python, Spark", "Python and Spark", {"Python", "Apache Spark"}),
     ("C# .NET", "C# and .NET", {"C#", ".NET"}),
     ("AWS, Docker", "Required: AWS; Optional: Docker", {"AWS"}),
     ("Java and SQL", "Java, SQL and Python", {"Java", "SQL"}),
@@ -36,3 +36,4 @@ def evaluate():
 
 if __name__ == "__main__":
     evaluate()
+

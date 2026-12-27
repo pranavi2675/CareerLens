@@ -1,3 +1,5 @@
+import { profile } from "./Profile";
+import { UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
@@ -117,7 +119,11 @@ function Overview() {
     <>
       <div className="label">CAREER OVERVIEW</div>
       <div className="row flex-wrap justify-between gap-4 mb-6 mt-3">
-        <h2 style={{ margin: 0 }}>Your job search</h2>
+        <h2 style={{ margin: 0 }}>
+          {profile().name.trim()
+            ? "Welcome, " + profile().name.trim()
+            : "Your job search"}
+        </h2>
         <Link className="btn" to="/applications">
           Manage applications →
         </Link>
@@ -227,6 +233,10 @@ export default function Dashboard({ tracker = false }: { tracker?: boolean }) {
           <NavLink to="/resume">
             <FileText />
             Résumé analyzer
+          </NavLink>
+          <NavLink to="/profile">
+            <UserRound />
+            Profile & settings
           </NavLink>
         </nav>
       </aside>

@@ -688,3 +688,116 @@ label:has(:checked) {
     min-width: 0;
   }
 }
+.edition {
+  text-align: center;
+  padding: 8px 16px;
+  background: #f2efff;
+  color: #5144b8;
+  margin: 0;
+}
+.dash main,
+.reader main {
+  overflow-wrap: anywhere;
+}
+.matcher .optin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.matcher .optin input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+:focus-visible {
+  outline: 3px solid #6558d3;
+  outline-offset: 3px;
+}
+@media (max-width: 820px) {
+  .dash nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .dash nav a {
+    padding: 10px 6px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .dash .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .reader .matcher input,
+  .reader .matcher textarea,
+  .tracker input,
+  .tracker select {
+    font-size: 16px;
+  }
+  .tracker .tools select {
+    flex: 1;
+  }
+  .tracker .tools button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .reader main {
+    padding: 22px 12px;
+  }
+  .reader article,
+  .dash article {
+    padding: 15px;
+  }
+  .dash .stats article {
+    padding: 10px 7px;
+  }
+  .dash .stats h2 {
+    font-size: 21px;
+  }
+  .dash .stats p {
+    font-size: 11px;
+    line-height: 1.45;
+    min-height: 32px;
+  }
+  .dash .stats svg {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+  .landing header,
+  .reader header {
+    padding: 15px 0;
+  }
+  .landing .hero {
+    padding-top: 26px;
+  }
+  .stage article {
+    width: 100%;
+  }
+  .dash .tools input {
+    width: 100%;
+  }
+  .reader .ring b {
+    font-size: 18px;
+  }
+  .tracker .track-card .row {
+    gap: 10px;
+  }
+  .tracker .lane .stage-select {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

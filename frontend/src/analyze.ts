@@ -14,6 +14,8 @@ export async function analyze(file: File): Promise<Analysis> {
     throw Error("Choose a PDF file.");
   if (!file.size || file.size > 5 * 1024 * 1024)
     throw Error("Choose a nonempty PDF up to 5 MiB.");
+  if (import.meta.env.VITE_BROWSER_ONLY === "true")
+    return (await import("./browserPDF")).readPDF(file);
   const response = await fetch("/api/resumes/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/pdf" },

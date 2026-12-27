@@ -36,6 +36,12 @@ export default function Landing() {
         </Link>
       </header>
       <main>
+        {import.meta.env.VITE_BROWSER_ONLY === "true" && (
+          <p className="edition">
+            Browser edition · PDFs stay on this device. Applications and
+            preferences are saved in this browser.
+          </p>
+        )}
         <section className="hero">
           <div>
             <div className="label">EARLY CAREER INTELLIGENCE</div>
@@ -60,7 +66,7 @@ export default function Landing() {
           </div>
         </section>
         <section id="how">
-          <div className="label">HOW IT WORKS · PRODUCT PREVIEW</div>
+          <div className="label">HOW IT WORKS</div>
           <h2>From your first résumé to your next interview</h2>
           <div className="grid md:grid-cols-3 gap-5">
             {steps.map(([Icon, title, copy], i) => (

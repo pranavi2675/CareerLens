@@ -67,6 +67,7 @@ Flutter
 Rust
 PHP
 Ruby
+Apache Spark|Spark|PySpark
 Scala
 Bash
 """.strip().splitlines()
@@ -81,5 +82,7 @@ RULES = [(group.split("|")[0], pattern(group)) for group in GROUPS]
 
 
 def skills_in(text: str) -> list[str]:
-    return sorted(name for name, rule in RULES if rule.search(text))
+    clean = re.sub(r"\bexcel\s+(?:at|in)\b", "", text, flags=re.I)
+    return sorted(name for name, rule in RULES if rule.search(clean))
+
 

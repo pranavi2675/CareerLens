@@ -1,3 +1,4 @@
+import { profile } from "../pages/Profile";
 import { Link } from "react-router-dom";
 import LearningPlan, { type Recommendation } from "./LearningPlan";
 import { useState } from "react";
@@ -116,7 +117,11 @@ function Scores({ data }: { data: Comparison }) {
 }
 
 export default function JobMatch({ text, skills }: Props) {
-  const [job, setJob] = useState({ title: "", company: "", description: "" });
+  const [job, setJob] = useState({
+    title: profile().role,
+    company: "",
+    description: "",
+  });
   const [response, setResponse] = useState<{
     key: string;
     data: Requirements | Comparison;
@@ -137,6 +142,11 @@ export default function JobMatch({ text, skills }: Props) {
     setError("");
     setResponse(undefined);
     try {
+      if (import.meta.env.VITE_BROWSER_ONLY === "true") {
+        const { compare } = await import("../browserMatch");
+        setResponse({ key, data: compare(job.description, skills, text) });
+        return;
+      }
       const r = await fetch(text ? "/api/matches" : "/api/jobs/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -149,7 +159,7 @@ export default function JobMatch({ text, skills }: Props) {
       setResponse({ key, data: await r.json() });
     } catch {
       setError(
-        "Could not analyze this posting. Check your entries and the local API, then retry.",
+        "Could not analyze this posting. Check your entries, then retry.",
       );
     } finally {
       setBusy(false);

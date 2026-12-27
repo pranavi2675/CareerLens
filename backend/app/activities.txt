@@ -65,3 +65,4 @@ PHP|Learn request validation and prepared statements.|Validate a sample submissi
 Ruby|Study enumerables and blocks.|Group applications by month using group_by.|Build a command-line job tracker with a tested CSV exporter.
 Scala|Learn case classes and collection transformations.|Aggregate role counts using immutable collections.|Build a batch reporting tool with tests for malformed rows.
 Bash|Learn quoting, loops and exit codes.|Count lines in files whose names contain spaces.|Build a project health script that reports failed checks.
+Apache Spark|Learn partitions and lazy evaluation.|Aggregate a local CSV with PySpark and inspect the execution plan.|Build a batch pipeline summarizing application trends by month.
